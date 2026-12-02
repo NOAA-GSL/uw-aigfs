@@ -4,7 +4,7 @@ app:
   platform:
     scheduler:
       account: gsd-fv3
-  rundir: '{{ "PWD" | env }}'
+  rundir: '{{ app.home }}/app-rocoto'
 ecflow: !remove
 forecast:
   aigfs_inference:
