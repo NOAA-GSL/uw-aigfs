@@ -19,12 +19,11 @@ go() {
   PS4="[$(date +%Y-%m-%dT%H:%M:%S)]          "
   . /etc/profile.d/profile-slurm.sh
   . /etc/profile.d/modules.sh
-  . ../bin/activate-conda
   module load rocoto
 
   # Iterate Rocoto:
 
-  (set -ex && rocotorun -d $RUNDIR/rocoto.db -w $rocoto_xml)
+  (set -ex && rocotorun -d rocoto.db -w rocoto.xml)
 
   # Calculate timestamp for the most recent 6-hourly cycle:
 
@@ -33,12 +32,11 @@ go() {
 
   # Prune window:
 
-  cyclesdir=$PWD/cycles
   windowsize=12
 
-  if [[ -d $cyclesdir ]]; then
-    find $cyclesdir -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
-      subdir=$(echo $x | sed "s@^$cyclesdir/@@")
+  if [[ -d cycles ]]; then
+    find cycles -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
+      subdir=$(echo $x | sed "s@^cycles/@@")
       for n in $(seq 0 $((windowsize - 1))); do
         ok=$(date -ud@$((ts - (21600 * n))) +%Y%m%d%H)
         test $subdir == $ok && break 2
