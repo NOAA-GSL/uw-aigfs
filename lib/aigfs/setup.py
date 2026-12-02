@@ -30,8 +30,6 @@ def compose_configs(
     A rundir, if given, sets app.rundir with the highest priority, so that nested,
     cycle-parameterized rundir templates resolve fully.
     """
-    with Path("/tmp/ucf.txt").open("w") as f:
-        print(user_config_files, file=f)
     if not workflow:
         msg = "%sNo --workflow value supplied, omitting workflow support"
         logging.debug(msg, _pre(prefix))
@@ -45,6 +43,8 @@ def compose_configs(
             app[STR.app][STR.rundir] = str(rundir)
         YAMLConfig(app).dump(p_reserved)
         configs = [x for x in [p_base, p_workflow, p_platform, *user_config_files, p_reserved] if x]
+        with Path("/tmp/ucf.txt").open("w") as f:
+            print(configs, file=f)
         return compose_to_dict(configs, realize=True)
 
 
