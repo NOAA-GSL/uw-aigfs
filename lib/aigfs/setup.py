@@ -43,7 +43,6 @@ def compose_configs(
             app[STR.app][STR.rundir] = str(rundir)
         YAMLConfig(app).dump(p_reserved)
         configs = [x for x in [p_base, p_workflow, p_platform, *user_config_files, p_reserved] if x]
-        Path("/tmp/ucf.txt").write_text(p_reserved.read_text())
         return compose_to_dict(configs, realize=True)
 
 
