@@ -51,22 +51,23 @@ def test_ecflow_rt_gated_cycles_custom_offset(utc):
 
 
 def test_ecflow_rt_ready_cycles(tmp_path, utc):
-    present = tmp_path / "present"
-    present.touch()
+    # Uses the real prep driver, so input paths are resolved from a cycle-dependent template.
+    config = {
+        STR.prep: {
+            STR.aigfs_ics: {
+                "execution": {"executable": "true"},
+                STR.files_to_copy: {
+                    "data/gfs.f000": str(tmp_path / '{{ cycle.strftime("%Y%m%d%H") }}.grib2'),
+                },
+                STR.grib_in_config: str(tmp_path / "grib-in.yaml"),
+                STR.rundir: str(tmp_path / "prep"),
+            }
+        }
+    }
     started, ready, waiting = utc(2026, 9, 13, 0), utc(2026, 9, 13, 6), utc(2026, 9, 13, 12)
     (tmp_path / "2026091300").mkdir()
-    srcs = {ready: [present], waiting: [present, tmp_path / "missing"]}
-
-    def prep(config, cycle, key_path, schema_file):
-        assert config == {"c": 1}
-        assert key_path == [STR.prep]
-        assert schema_file.is_file()
-        files = {"data/%s" % p.name: str(p) for p in srcs[cycle]}
-        return Mock(config={STR.files_to_link: files})
-
-    with patch.object(ecflow_rt.ics, "AIGFSICs", side_effect=prep) as aigfsics:
-        aigfsics.driver_name.return_value = STR.aigfs_ics
-        result = ecflow_rt.ready_cycles([waiting, ready, started], {"c": 1}, tmp_path)
+    (tmp_path / "2026091306.grib2").touch()
+    result = ecflow_rt.ready_cycles([waiting, ready, started], config, tmp_path)
     assert result == [ready, started]
 
 
