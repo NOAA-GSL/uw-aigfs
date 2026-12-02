@@ -47,6 +47,29 @@ def test_ecflow_rt_gated_cycles_custom_offset(utc):
     assert ecflow_rt.gated_cycles(cycles, now, timedelta(hours=7)) == []
 
 
+# ready_cycles
+
+
+def test_ecflow_rt_ready_cycles(tmp_path, utc):
+    present = tmp_path / "present"
+    present.touch()
+    started, ready, waiting = utc(2026, 9, 13, 0), utc(2026, 9, 13, 6), utc(2026, 9, 13, 12)
+    (tmp_path / "2026091300").mkdir()
+    srcs = {ready: [present], waiting: [present, tmp_path / "missing"]}
+
+    def prep(config, cycle, key_path, schema_file):
+        assert config == {"c": 1}
+        assert key_path == [STR.prep]
+        assert schema_file.is_file()
+        files = {"data/%s" % p.name: str(p) for p in srcs[cycle]}
+        return Mock(config={STR.files_to_link: files})
+
+    with patch.object(ecflow_rt.ics, "AIGFSICs", side_effect=prep) as aigfsics:
+        aigfsics.driver_name.return_value = STR.aigfs_ics
+        result = ecflow_rt.ready_cycles([waiting, ready, started], {"c": 1}, tmp_path)
+    assert result == [ready, started]
+
+
 # family_name / _utc
 
 
@@ -344,6 +367,7 @@ def test_ecflow_rt_drive_full_step_default_port(utc):
         patch.object(ecflow_rt.setup, "validate", return_value=config),
         patch.object(ecflow_rt, "deduce_cycles", return_value=cyc) as deduce,
         patch.object(ecflow_rt, "gated_cycles", return_value=cyc),
+        patch.object(ecflow_rt, "ready_cycles", return_value=cyc) as ready,
         patch.object(ecflow_rt, "default_port", return_value=1999) as default_port,
         patch.object(ecflow_rt, "render_suite") as render,
         patch.object(ecflow_rt, "ensure_server") as ensure,
@@ -353,6 +377,7 @@ def test_ecflow_rt_drive_full_step_default_port(utc):
     ):
         ecflow_rt.drive(_drive_args())
     assert deduce.call_args.args[1:] == (timedelta(hours=6), 2)
+    ready.assert_called_once_with(cyc, config.model_dump.return_value, Path("/run"))
     default_port.assert_called_once()
     render.assert_called_once_with(Path("/c/user.yaml"), "ursa", Path("/run"), cyc)
     ensure.assert_called_once_with(Path("/i"), "uecflow01", Path("/run"), 1999, "ursa")
@@ -369,6 +394,7 @@ def test_ecflow_rt_drive_explicit_port(utc):
         patch.object(ecflow_rt.setup, "validate", return_value=config),
         patch.object(ecflow_rt, "deduce_cycles", return_value=cyc),
         patch.object(ecflow_rt, "gated_cycles", return_value=cyc),
+        patch.object(ecflow_rt, "ready_cycles", return_value=cyc),
         patch.object(ecflow_rt, "default_port") as default_port,
         patch.object(ecflow_rt, "render_suite"),
         patch.object(ecflow_rt, "ensure_server") as ensure,
@@ -391,6 +417,7 @@ def test_ecflow_rt_drive_render_only(utc):
         patch.object(ecflow_rt.setup, "validate", return_value=config),
         patch.object(ecflow_rt, "deduce_cycles", return_value=cyc),
         patch.object(ecflow_rt, "gated_cycles", return_value=cyc),
+        patch.object(ecflow_rt, "ready_cycles", return_value=cyc),
         patch.object(ecflow_rt, "render_suite") as render,
         patch.object(ecflow_rt, "ensure_server") as ensure,
         patch.object(ecflow_rt, "wait_until_running") as wait,
