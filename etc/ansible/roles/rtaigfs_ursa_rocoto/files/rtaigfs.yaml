@@ -15,7 +15,7 @@ post:
     rundir: '{{ user.dir.post }}'
 prep:
   aigfs_ics:
-    files_to_copy:
+    files_to_copy: !replace
       '{{ user.dir.prep }}/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f000': '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000000'
       '{{ user.dir.prep }}/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f006': '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000006'
       '{{ user.dir.prep }}/{{ app.time.m2_yyyymmdd }}-gfs.t{{ app.time.m2_hh }}z.pgrb2.0p25.f006': '{{ user.dir.gfs }}/{{ user.time.m2_yyjjjhh }}000006'
