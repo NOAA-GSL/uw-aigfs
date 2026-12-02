@@ -5,6 +5,7 @@ app:
     scheduler:
       account: gsd-fv3
   rundir: '{{ "PWD" | env }}'
+ecflow: !remove
 forecast:
   aigfs_inference:
     forecast_length: 120
