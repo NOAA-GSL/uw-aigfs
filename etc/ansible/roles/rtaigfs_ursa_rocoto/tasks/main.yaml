@@ -19,7 +19,7 @@
 
 - name: Generate configuration
   ansible.builtin.shell:
-    cmd: ". {{ rtaigfs_rocoto_repo_root }}/bin/activate-conda && setup --verbose --platform ursa --workflow rocoto {{ rtaigfs_rocoto_repo_root }}/etc/ansible/roles/rtaigfs_ursa_rocoto/files/rtaigfs.yaml | tee /tmp/pm.txt"
+    cmd: ". {{ rtaigfs_rocoto_repo_root }}/bin/activate-conda && setup --platform ursa --workflow rocoto {{ rtaigfs_rocoto_repo_root }}/etc/ansible/roles/rtaigfs_ursa_rocoto/files/rtaigfs.yaml"
     chdir: "{{ rtaigfs_rocoto_install_dir | realpath }}"
     executable: /bin/bash
 
