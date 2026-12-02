@@ -1,6 +1,6 @@
 app:
   cycle_freq: !timedelta 6
-  modeldir: '{{ app.rundir }}/../model'
+  modeldir: '{{ app.rundir }}/model'
   platform:
     scheduler:
       account: gsd-fv3
