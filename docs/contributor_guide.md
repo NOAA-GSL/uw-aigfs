@@ -368,21 +368,21 @@ app:
 To set up the `aigfs.yaml` configuration and run the `prep` step on a Linux system with `podman`:
 
 ``` bash
-run="podman run --rm -v .:/run/aigfs ghcr.io/maddenp-cu/aigfs:latest run cmd"
+run="podman run --rm -v .:/run/aigfs ghcr.io/maddenp-cu/aigfs:latest run in_env aigfs"
 $run setup --platform oci /run/aigfs/user.yaml
 $run uw execute --module aigfs.drivers.ics --classname AIGFSICs --task run --config /run/aigfs/aigfs.yaml --cycle 2026-09-16T06 --key-path prep
 ```
 
 - `-v .:/run/aigfs` instructs `podman` to *bind mount* the current directory to the path `/run/aigfs` inside the container. This is the same path that will appear as `app.rundir` in the generated `aigfs.yaml`.
 - `ghcr.io/maddenp-cu/aigfs:latest` identifies the container image to use. Since `make container` tagged the container image created above with this tag, the image should be found locally. (Otherwise, it would be downloaded from the remote container registry it is published to.)
-- `run cmd` executes the `bin/run` script copied from the repo into the container with the `cmd` argument, which calls a function called `cmd()` that runs the remaining arguments with the AIGFS conda environment activated. (The container image is built such that the `run` script will be on `PATH` inside the container.)
+- `run in_env aigfs` executes the `bin/run` script copied from the repo into the container with the `in_env` argument, which calls a function called `in_env()` that runs the remaining arguments with the AIGFS conda environment activated. (The container image is built such that the `run` script will be on `PATH` inside the container.)
 - Note that, from the perspective of the commands run in the container, `/run/aigfs` refers to the current directory on the host system.
 
 To run the same plus the `forecast` step on Ursa with `apptainer`:
 
 ``` bash
 apptainer pull aigfs.sif docker://ghcr.io/maddenp-cu/aigfs:latest
-run="apptainer exec -B .:/run/aigfs aigfs.sif run cmd"
+run="apptainer exec -B .:/run/aigfs aigfs.sif run in_env aigfs"
 $run setup --platform oci /run/aigfs/user.yaml
 $run uw execute --module aigfs.drivers.ics --classname AIGFSICs --task run --config /run/aigfs/aigfs.yaml --cycle 2026-09-16T06 --key-path prep
 srun --exclusive --nodes 1 --time 00:20:00 $run uw execute --module aigfs.drivers.inference --classname AIGFSInference --task run --config /run/aigfs/aigfs.yaml --cycle 2026-09-16T06 --key-path forecast

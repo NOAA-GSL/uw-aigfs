@@ -17,9 +17,9 @@ go() {
   cycles=$PWD/cycles # root of YYYYMMDDHH cycle directories
   windowsize=12      # leading-edge cycles to retain on disk
   PS4="[$(date +%Y-%m-%dT%H:%M:%S)]          "
-  source /etc/profile.d/profile-slurm.sh
-  source /etc/profile.d/modules.sh
-  source ../bin/activate-conda
+  . /etc/profile.d/profile-slurm.sh
+  . /etc/profile.d/modules.sh
+  . ../bin/activate-conda
   module load rocoto
 
   # Generate AIGFS config and Rocoto XML workflow document:
@@ -32,6 +32,11 @@ go() {
   # Iterate Rocoto:
 
   (set -ex && rocotorun -d $RUNDIR/rocoto.db -w $rocoto_xml)
+
+  # Calculate timestamp for the most recent 6-hourly cycle:
+
+  now=$(date -u +%s)
+  ts=$((now - (now % 21600)))
 
   # Prune window:
 
