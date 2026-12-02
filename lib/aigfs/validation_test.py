@@ -102,6 +102,15 @@ def test_validation_Scheduler__bad_type():
     assert msg in e.value.errors()[0]["msg"]
 
 
+def test_validation_Scheduler__dump_omits_none():
+    assert validation.Scheduler(type="pbs").model_dump() == {"type": "pbs"}
+    assert validation.Scheduler(account="me", type="pbs").model_dump() == {
+        "account": "me",
+        "type": "pbs",
+    }
+    assert validation.Partition(task="t").model_dump() == {"task": "t"}
+
+
 def test_validation_Platform(args_platform):
     assert validation.Platform(**args_platform)
 
