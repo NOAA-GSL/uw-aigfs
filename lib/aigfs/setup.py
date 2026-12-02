@@ -30,7 +30,7 @@ def compose_configs(
     A rundir, if given, sets app.rundir with the highest priority, so that nested,
     cycle-parameterized rundir templates resolve fully.
     """
-    with Path("/tmp/pm").open("w") as f:
+    with Path("/tmp/ucf.txt").open("w") as f:
         print(user_config_files, file=f)
     if not workflow:
         msg = "%sNo --workflow value supplied, omitting workflow support"
