@@ -2,6 +2,8 @@
 
 set -aeuo pipefail
 
+log=rtaigfs.log
+
 go() {
 
   # Enter the app root directory:
@@ -14,20 +16,11 @@ go() {
 
   # Set up environment:
 
-  cycles=$PWD/cycles # root of YYYYMMDDHH cycle directories
-  windowsize=12      # leading-edge cycles to retain on disk
   PS4="[$(date +%Y-%m-%dT%H:%M:%S)]          "
   . /etc/profile.d/profile-slurm.sh
   . /etc/profile.d/modules.sh
   . ../bin/activate-conda
   module load rocoto
-
-  # Generate AIGFS config and Rocoto XML workflow document:
-
-  config_yaml=$RUNDIR/aigfs.yaml
-  rocoto_xml=$RUNDIR/rocoto.xml
-  test -f $config_yaml -a -f $rocoto_xml || (set -ex && setup --platform ursa --workflow rocoto $RUNDIR/rtaigfs.yaml)
-  test -f $config_yaml -a -f $rocoto_xml || exit 1
 
   # Iterate Rocoto:
 
@@ -40,9 +33,12 @@ go() {
 
   # Prune window:
 
-  if [[ -d $cycles ]]; then
-    find $cycles -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
-      subdir=$(echo $x | sed "s@^$cycles/@@")
+  cyclesdir=$PWD/cycles
+  windowsize=12
+
+  if [[ -d $cyclesdir ]]; then
+    find $cyclesdir -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
+      subdir=$(echo $x | sed "s@^$cyclesdir/@@")
       for n in $(seq 0 $((windowsize - 1))); do
         ok=$(date -ud@$((ts - (21600 * n))) +%Y%m%d%H)
         test $subdir == $ok && break 2
@@ -55,8 +51,6 @@ go() {
 
   cp $log $log.last
 }
-
-log=rtaigfs.log
 
 # Only proceed if no other copy of this script is running:
 
