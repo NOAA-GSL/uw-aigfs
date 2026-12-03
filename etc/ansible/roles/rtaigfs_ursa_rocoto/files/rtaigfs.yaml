@@ -29,6 +29,8 @@ rocoto:
     - attrs:
         group: rtaigfs
       spec: '0 */{{ (app.cycle_freq.total_seconds() / 3600) | int }} * * * *'
+  log:
+    value: '{{ app.rundir }}/aigfs.log'
   tasks:
     task_prep:
       attrs:
@@ -39,9 +41,11 @@ rocoto:
             attrs:
               offset: "04:00:00" # post cycle-start time to begin
             value: "@Y@m@d@H@M@S"
+      join: '{{ user.dir.cycle }}/log.prep'
     task_forecast:
       attrs:
         cycledefs: rtaigfs
+      join: '{{ user.dir.cycle }}/log.forecast'
     metatask_post:
       task_post_#fhr#:
         attrs:
@@ -56,6 +60,7 @@ rocoto:
               value:
                 cyclestr:
                   value: '{{ app.rundir }}/forecast/aigfs.t@Hz.sfc.f#fhr#.grib2'
+        join: '{{ user.dir.cycle }}/log.post-#fhr#'
 user:
   dir:
     cycle: '{{ app.rundir }}/cycles/{{ app.time.yyyymmdd }}{{ app.time.hh }}'

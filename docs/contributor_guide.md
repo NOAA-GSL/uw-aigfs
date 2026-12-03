@@ -229,7 +229,7 @@ Both streams share configuration, library code, and the report, so a change to o
 The `crontab` is installed only for `role.rtaigfs`, so a developer can deploy under their own account and run each stream by hand:
 
 1. Deploy both streams: `make deploy playbook=rtaigfs-ursa-all`.
-1. Make any necessary changes to the deployed `app-ecflow/rtaigfs.yaml` and `app-rocoto/aigfs.yaml` configs. In particular, you may need to update ``account:`` values.
+1. Make any necessary changes to the deployed `app-ecflow/rtaigfs.yaml`, `app-rocoto/aigfs.yaml`, and `app-rocoto/rocoto.xml` files. In particular, you may need to update ``account:`` or `<account>` values.
 1. Run each stream's main automation script repeatedly to execute its workflow:
    - ecFlow: `app-ecflow/bin/run`
    - Rocoto: `app-rocoto/bin/run`

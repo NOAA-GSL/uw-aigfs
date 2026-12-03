@@ -45,7 +45,7 @@ go() {
 }
 
 cd $(readlink -f $(dirname $(dirname $0)))
-log=rtaigfs.log
+log=aigfs.log
 
 # Only proceed if no other copy of this script is running:
 
