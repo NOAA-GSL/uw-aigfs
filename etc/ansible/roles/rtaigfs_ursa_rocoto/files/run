@@ -41,7 +41,7 @@ go() {
 
   # Rotate log:
 
-  cp $log $log.last
+  mv $log $log.last
 }
 
 cd $(readlink -f $(dirname $(dirname $0)))
