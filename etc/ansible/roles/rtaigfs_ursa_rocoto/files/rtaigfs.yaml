@@ -26,17 +26,26 @@ rocoto:
     cyclelifespan: '3:00:00:00' # 3 days
     realtime: true
   cycledef:
-    - spec: '0 */{{ (app.cycle_freq.total_seconds() / 3600) | int }} * * * *'
+    - attrs:
+        group: rtaigfs
+      spec: '0 */{{ (app.cycle_freq.total_seconds() / 3600) | int }} * * * *'
   tasks:
     task_prep:
+      attrs:
+        cycledefs: rtaigfs
       dependency:
         timedep:
           cyclestr:
             attrs:
               offset: "04:00:00" # post cycle-start time to begin
             value: "@Y@m@d@H@M@S"
+    task_forecast:
+      attrs:
+        cycledefs: rtaigfs
     metatask_post:
       task_post_#fhr#:
+        attrs:
+          cycledefs: rtaigfs
         dependency:
           and:
             datadep_pres:
