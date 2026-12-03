@@ -43,13 +43,13 @@ rocoto:
             value: "@Y@m@d@H@M@S"
       join:
         cyclestr:
-          value: '{{ app.rundir }}/cycles/@Y@m@d@H/log.prep'
+          value: '{{ app.rundir }}/cycles/@Y@m@d@H/prep/log'
     task_forecast:
       attrs:
         cycledefs: rtaigfs
       join:
         cyclestr:
-          value: '{{ app.rundir }}/cycles/@Y@m@d@H/log.forecast'
+          value: '{{ app.rundir }}/cycles/@Y@m@d@H/forecast/log'
     metatask_post:
       task_post_#fhr#:
         attrs:
@@ -66,7 +66,7 @@ rocoto:
                   value: '{{ app.rundir }}/forecast/aigfs.t@Hz.sfc.f#fhr#.grib2'
         join:
           cyclestr:
-            value: '{{ app.rundir }}/cycles/@Y@m@d@H/log.post-#fhr#'
+            value: '{{ app.rundir }}/cycles/@Y@m@d@H/post_#fhr#/log'
 user:
   dir:
     cycle: '{{ app.rundir }}/cycles/{{ app.time.yyyymmdd }}{{ app.time.hh }}'
