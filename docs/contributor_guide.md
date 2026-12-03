@@ -230,7 +230,7 @@ The `crontab` is installed only for `role.rtaigfs`, so a developer can deploy un
 
 1. Optionally update `app.platform.scheduler.account` in `etc/ansible/roles/rtaigfs_ursa_ecflow/files/rtaigfs.yaml` and `etc/ansible/roles/rtaigfs_ursa_rocoto/files/rtaigfs.yaml`.
 1. Deploy both streams: `make deploy playbook=rtaigfs-ursa-all`.
-1. Make any final changes, if needed, in the deployed `app-ecflow/rtaigfs.yaml` and `app-rocoto/rtaigfs.yaml` configs.
+1. Make any final changes, if needed, in the deployed `app-ecflow/rtaigfs.yaml` and `app-rocoto/aigfs.yaml` configs.
 1. Run each stream's main automation script repeatedly to execute its workflow:
    - ecFlow: `app-ecflow/bin/run`
    - Rocoto: `app-rocoto/bin/run`
