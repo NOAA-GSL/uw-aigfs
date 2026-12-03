@@ -16,10 +16,10 @@ post:
 prep:
   aigfs_ics:
     files_to_copy: !replace
-      '{{ user.dir.prep }}/data/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f000': '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000000'
-      '{{ user.dir.prep }}/data/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f006': '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000006'
-      '{{ user.dir.prep }}/data/{{ app.time.m2_yyyymmdd }}-gfs.t{{ app.time.m2_hh }}z.pgrb2.0p25.f006': '{{ user.dir.gfs }}/{{ user.time.m2_yyjjjhh }}000006'
-      '{{ user.dir.prep }}/data/{{ app.time.yyyymmdd }}-gfs.t{{ app.time.hh }}z.pgrb2.0p25.f000': '{{ user.dir.gfs }}/{{ user.time.yyjjjhh }}000000'
+      data/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f000: '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000000'
+      data/{{ app.time.m1_yyyymmdd }}-gfs.t{{ app.time.m1_hh }}z.pgrb2.0p25.f006: '{{ user.dir.gfs }}/{{ user.time.m1_yyjjjhh }}000006'
+      data/{{ app.time.m2_yyyymmdd }}-gfs.t{{ app.time.m2_hh }}z.pgrb2.0p25.f006: '{{ user.dir.gfs }}/{{ user.time.m2_yyjjjhh }}000006'
+      data/{{ app.time.yyyymmdd }}-gfs.t{{ app.time.hh }}z.pgrb2.0p25.f000: '{{ user.dir.gfs }}/{{ user.time.yyjjjhh }}000000'
     rundir: '{{ user.dir.prep }}'
 rocoto:
   attrs:
