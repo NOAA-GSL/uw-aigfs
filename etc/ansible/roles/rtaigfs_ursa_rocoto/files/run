@@ -2,13 +2,7 @@
 
 set -aeuo pipefail
 
-log=rtaigfs.log
-
 go() {
-
-  # Enter the app root directory:
-
-  cd $(readlink -f $(dirname $(dirname $0)))
 
   # Truncate log:
 
@@ -49,6 +43,9 @@ go() {
 
   cp $log $log.last
 }
+
+cd $(readlink -f $(dirname $(dirname $0)))
+log=rtaigfs.log
 
 # Only proceed if no other copy of this script is running:
 
