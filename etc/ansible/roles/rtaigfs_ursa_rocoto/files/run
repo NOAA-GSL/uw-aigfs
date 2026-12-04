@@ -6,7 +6,7 @@ go() {
 
   # Truncate log:
 
-  true >$log
+  true >log
 
   # Set up environment:
 
@@ -41,12 +41,11 @@ go() {
 
   # Rotate log:
 
-  mv -v $log $log.last
+  mv -v log log.last
 }
 
 cd $(readlink -f $(dirname $(dirname $0)))
-log=aigfs.log
 
 # Only proceed if no other copy of this script is running:
 
-flock -n -o $(readlink -f $0) -c go >>$log 2>&1
+flock -n -o $(readlink -f $0) -c go >>log 2>&1
