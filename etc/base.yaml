@@ -60,7 +60,6 @@ prep:
         memory: 10GB
         walltime: 00:05:00
       executable: null
-    files_to_copy: # NB Input files must be in a data/ subdirectory of the rundir.
     grib_in_config: '{{ app.home }}/etc/grib-in.yaml'
     rundir: '{{ app.rundir }}/{{ app.time.yyyymmdd }}{{ app.time.hh }}/prep'
   platform:
