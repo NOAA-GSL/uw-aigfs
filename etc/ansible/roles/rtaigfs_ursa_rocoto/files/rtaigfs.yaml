@@ -59,11 +59,11 @@ rocoto:
             datadep_pres:
               value:
                 cyclestr:
-                  value: '{{ app.rundir }}/forecast/aigfs.t@Hz.pres.f#fhr#.grib2'
+                  value: '{{ app.rundir }}/cycles/@Y@m@d@H/forecast/aigfs.t@Hz.pres.f#fhr#.grib2'
             datadep_sfc:
               value:
                 cyclestr:
-                  value: '{{ app.rundir }}/forecast/aigfs.t@Hz.sfc.f#fhr#.grib2'
+                  value: '{{ app.rundir }}/cycles/@Y@m@d@H/forecast/aigfs.t@Hz.sfc.f#fhr#.grib2'
         join:
           cyclestr:
             value: '{{ app.rundir }}/cycles/@Y@m@d@H/post_#fhr#/log'
