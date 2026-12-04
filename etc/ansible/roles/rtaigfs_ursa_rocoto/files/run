@@ -17,7 +17,7 @@ go() {
 
   # Iterate Rocoto:
 
-  (set -ex && rocotorun -d rocoto.db -w rocoto.xml)
+  (set -x && rocotorun -d rocoto.db -w rocoto.xml) || true
 
   # Calculate timestamp for the most recent 6-hourly cycle:
 
