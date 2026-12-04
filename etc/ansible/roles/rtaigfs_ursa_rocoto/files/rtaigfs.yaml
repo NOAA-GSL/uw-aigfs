@@ -1,5 +1,5 @@
 app:
-  cycle_freq: !timedelta 6
+  cycle_freq: !timedelta '{{ user.time.cycle_freq }}'
   modeldir: '{{ app.rundir }}/model'
   platform:
     scheduler:
@@ -23,12 +23,12 @@ prep:
     rundir: '{{ user.dir.prep }}'
 rocoto:
   attrs:
-    cyclelifespan: '3:00:00:00' # 3 days
+    cyclelifespan: '{{ user.time.window_days }}:00:00:00'
     realtime: true
   cycledef:
     - attrs:
         group: rtaigfs
-      spec: '0 */{{ (app.cycle_freq.total_seconds() / 3600) | int }} * * * *'
+      spec: '0 */{{ user.time.cycle_freq }} * * * *'
   log:
     value: '{{ app.rundir }}/log'
   tasks:
@@ -75,6 +75,8 @@ user:
     post: '{{ user.dir.cycle }}/post/{{ app.time.fff }}'
     prep: '{{ user.dir.cycle }}/prep'
   time:
+    cycle_freq: 6
     m1_yyjjjhh: '{{ (cycle - app.time.m6h).strftime("%y%j%H") }}'
     m2_yyjjjhh: '{{ (cycle - 2 * app.time.m6h).strftime("%y%j%H") }}'
+    window_days: 3
     yyjjjhh: '{{ cycle.strftime("%y%j%H") }}'

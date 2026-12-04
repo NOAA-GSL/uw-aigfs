@@ -11,28 +11,32 @@ go() {
   # Set up environment:
 
   PS4="[$(date +%Y-%m-%dT%H:%M:%S)]          "
-  . /etc/profile.d/profile-slurm.sh
   . /etc/profile.d/modules.sh
+  . /etc/profile.d/profile-slurm.sh
+  . ../conda/etc/profile.d/conda.sh
   module load rocoto
+  conda activate aigfs
 
   # Iterate Rocoto:
 
   (set -x && rocotorun -d rocoto.db -w rocoto.xml) || true
 
-  # Calculate timestamp for the most recent 6-hourly cycle:
+  # Calculate timestamp for the most recent cycle:
 
   now=$(date -u +%s)
-  ts=$((now - (now % 21600)))
+  cycle_freq=$(uw config realize --input-file aigfs.yaml --key-path user.time.cycle_freq)
+  ts=$((now - (now % (3600 * cycle_freq))))
 
   # Prune window:
 
-  windowsize=12
+  window_days=$(uw config realize --input-file aigfs.yaml --key-path user.time.window_days)
+  window_size=$(( (24 / cycle_freq) * window_days ))
 
   if [[ -d cycles ]]; then
     find cycles -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
       subdir=$(echo $x | sed "s@^cycles/@@")
-      for n in $(seq 0 $((windowsize - 1))); do
-        ok=$(date -ud@$((ts - (21600 * n))) +%Y%m%d%H)
+      for n in $(seq 0 $((window_size - 1))); do
+        ok=$(date -ud@$((ts - (3600 * cycle_freq * n))) +%Y%m%d%H)
         test $subdir == $ok && break 2
       done
       (set -x && rm -rf $x)
