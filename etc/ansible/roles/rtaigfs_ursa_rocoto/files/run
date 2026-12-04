@@ -25,12 +25,16 @@ go() {
 
   now=$(date -u +%s)
   cycle_freq=$(uw config realize --input-file aigfs.yaml --key-path user.time.cycle_freq)
+  if ((cycle_freq <= 0 || 24 % cycle_freq != 0)); then
+    echo "ERROR: user.time.cycle_freq must be a positive integer factor of 24" >&2
+    exit 1
+  fi
   ts=$((now - (now % (3600 * cycle_freq))))
 
   # Prune window:
 
   window_days=$(uw config realize --input-file aigfs.yaml --key-path user.time.window_days)
-  window_size=$(( (24 / cycle_freq) * window_days ))
+  window_size=$(((24 / cycle_freq) * window_days))
 
   if [[ -d cycles ]]; then
     find cycles -maxdepth 1 -mindepth 1 -type d -regextype egrep -regex "^.*/[0-9]{10}$" | sort | while read -r x; do
