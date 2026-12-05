@@ -13,9 +13,8 @@ go() {
   PS4="[$(date +%Y-%m-%dT%H:%M:%S)]          "
   . /etc/profile.d/modules.sh
   . /etc/profile.d/profile-slurm.sh
-  . ../conda/etc/profile.d/conda.sh
+  . ../bin/activate-conda
   module load rocoto
-  conda activate aigfs
 
   # Iterate Rocoto:
 
