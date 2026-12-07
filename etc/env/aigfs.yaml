@@ -1,7 +1,6 @@
 name: aigfs
 channels:
   - conda-forge
-  - paul.madden
   - ufs-community
 dependencies:
   - grib2io 2.8.*
